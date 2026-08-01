@@ -33,16 +33,24 @@ html,body{
   padding:0;
 }
 
+html{
+  overflow-x: hidden;
+}
+
 body{
   font-family: var(--font-texto);
   color: var(--texto-gris);
   background-image: url("img/fondo_blanco.png");
   background-repeat: repeat;
   background-color: #f7f7f7;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 a{ text-decoration:none; color:inherit; }
 ul{ list-style:none; margin:0; padding:0; }
+
+img{ max-width:100%; }
 
 /* ============================================================
    BOTONES
@@ -98,10 +106,12 @@ ul{ list-style:none; margin:0; padding:0; }
   display:flex;
   align-items:center;
   gap: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.logo-instituto{ height: 66px; width:auto; }
-.logo-posicionate{ height: 76px; width:auto; }
+.logo-instituto{ height: 66px; width:auto; max-width: 100%; }
+.logo-posicionate{ height: 76px; width:auto; max-width: 100%; }
 
 .topbar__divider{
   width: 2px;
@@ -145,6 +155,7 @@ ul{ list-style:none; margin:0; padding:0; }
   letter-spacing: .5px;
   margin-left: calc(-5vw - (100vw - 100%) / 2);
   padding-left: calc(5vw + (100vw - 100%) / 2 + 34px);
+  max-width: 100%;
 }
 
 .title{
@@ -247,10 +258,22 @@ ul{ list-style:none; margin:0; padding:0; }
   }
   .hero__media{
     order: -1;
-    min-height: 320px;
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
-  .hero__video, .hero__photo{
-    max-width: 300px;
+  .hero__video{
+    max-width: 480px;
+    width: 100%;
+    margin-left: 0;
+  }
+  .hero__photo{
+    position: static;
+    width: 70%;
+    max-width: 280px;
+    margin-top: -10px;
   }
 }
 
@@ -275,11 +298,15 @@ ul{ list-style:none; margin:0; padding:0; }
     flex-direction:column;
     align-items:center;
   }
-  .hero__photo{
-    position:static;
-    margin-top: -40px;
-  }
-  .hero__video, .hero__photo{ max-width: 260px; width: 80%; }
+  .hero__video, .hero__photo{ max-width: 260px; width: 90%; }
+  .hero__photo{ margin-top: -6px; }
+}
+
+@media (max-width: 400px){
+  .logo-instituto{ height: 50px; }
+  .logo-posicionate{ height: 58px; }
+  .topbar__divider{ height: 36px; }
+  .btn{ font-size: .78rem; padding: 12px 14px; }
 }
 
 .proposito {
@@ -452,34 +479,7 @@ ul{ list-style:none; margin:0; padding:0; }
   .proposito__cards{ grid-column: 1; order:2; }
   .proposito__image{ order:3; }
   .card-navy{ padding: 26px 24px; }
-}
- 
-@media (max-width: 620px){
-  .topbar__inner{
-    justify-content:center;
-    text-align:center;
-  }
-  .topbar__cta{
-    width:100%;
-    justify-content:center;
-  }
-  .btn{
-    flex:1 1 auto;
-    justify-content:center;
-    padding: 14px 18px;
-    font-size: .85rem;
-  }
-  .hero{ padding: 40px 5% 60px; }
-  .badge{ font-size: 1.15rem; padding: 12px 22px; }
-  .hero__media{
-    flex-direction:column;
-    align-items:center;
-  }
-  .hero__photo{
-    position:static;
-    margin-top: -40px;
-  }
-  .hero__video, .hero__photo{ max-width: 260px; width: 80%; }
+  .proposito__image img{ width: 55%; max-width: 220px; }
 }
 
 .plan__top{
@@ -624,6 +624,7 @@ ul{ list-style:none; margin:0; padding:0; }
     text-align:center;
     padding-bottom: 20px;
   }
+  .plan__image{ justify-content:center; }
   .plan__image img{ margin-bottom: 0; max-width: 240px; }
   .plan__bottom{ padding-top: 50px; }
   .plan__columns{
@@ -914,11 +915,29 @@ ul{ list-style:none; margin:0; padding:0; }
   }
   .info-item{ border-left:none; padding-left:0; }
  
-  .tabla{ padding: 26px 20px; overflow-x:auto; }
+  .tabla{ padding: 26px 20px; overflow-x:auto; -webkit-overflow-scrolling: touch; }
   .tabla__row{
     grid-template-columns: 50px 220px 160px 220px;
     min-width: 650px;
   }
+  .tabla::after{
+    content: "◀ Desliza para ver la tabla completa ▶";
+    display: block;
+    text-align: center;
+    font-family: var(--font-titulos);
+    font-weight: 700;
+    font-size: .78rem;
+    color: var(--azul-oscuro);
+    opacity: .65;
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 620px){
+  .cronograma__info{ grid-template-columns: 1fr; }
+  .info-item{ border-bottom: 1px solid rgba(20,42,79,.2); padding-bottom: 12px; margin-bottom: 4px; }
+  .info-item:last-child{ border-bottom: none; }
+  .tabla{ padding: 20px 14px; }
 }
  
 .requisitos{
@@ -1063,6 +1082,12 @@ ul{ list-style:none; margin:0; padding:0; }
   .requisitos__texto{ text-align:center; }
 }
 
+@media (max-width: 480px){
+  .requisitos__blob{ padding: 40px 22px; }
+  .requisitos__lista{ max-width: none; }
+  .requisitos__lista li{ font-size: .95rem; }
+}
+
 .inversion{
   padding: 70px 5% 90px;
 }
@@ -1204,6 +1229,7 @@ ul{ list-style:none; margin:0; padding:0; }
   gap: 8px;
   align-items:flex-start;
   width:max-content;
+  max-width: 100%;
   margin: 0 auto 22px;
 }
  
@@ -1270,6 +1296,12 @@ ul{ list-style:none; margin:0; padding:0; }
   .inversion__planes{
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 480px){
+  .plan-card{ padding: 28px 18px; }
+  .plan-card__precio{ font-size: 1.6rem; }
+  .inversion__cta{ font-size: 1rem; padding: 16px; }
 }
 
 .pasos{
@@ -1388,6 +1420,11 @@ ul{ list-style:none; margin:0; padding:0; }
   .pasos__titulo-linea{ width:100%; }
 }
 
+@media (max-width: 480px){
+  .paso-card__texto{ min-height: auto; }
+  .btn.paso-card__btn{ font-size: 1rem; padding: 12px 16px; }
+}
+
 .avalan{
   padding: 70px 5% 90px;
 }
@@ -1486,6 +1523,11 @@ ul{ list-style:none; margin:0; padding:0; }
   }
   .avalan__texto-wrap p{ max-width: none; }
   .avalan__linea--corta{ width: 60%; flex: none; }
+}
+
+@media (max-width: 480px){
+  .avalan__logo{ max-width: 200px; }
+  .avalan__linea{ width: 140px; }
 }
 
 .direccion__top{
@@ -1678,12 +1720,20 @@ ul{ list-style:none; margin:0; padding:0; }
     flex-direction: column;
     text-align:center;
     align-items:center;
+    gap: 20px;
   }
   .direccion__foto{
     margin-top:-60px;
     margin-left: 0;
+    max-width: 220px;
   }
   .direccion__cta, .direccion__cupos{ padding-bottom: 40px; }
+}
+
+@media (max-width: 480px){
+  .direccion__cupos-badge{ font-size: 1.7rem; padding: 16px 32px; }
+  .direccion__cta-btn{ padding: 14px 28px; font-size: 1rem; }
+  .direccion__titulo-wrap{ margin-bottom: 28px; }
 }
 
 /* ============================================================
@@ -1768,5 +1818,17 @@ ul{ list-style:none; margin:0; padding:0; }
   }
   .wa-float__icono{
     margin-left: 0;
+  }
+}
+
+@media (max-width: 400px){
+  .wa-float__icono{
+    width: 62px;
+    height: 62px;
+    min-width: 52px;
+  }
+  .wa-float__icono svg{
+    width: 46px;
+    height: 46px;
   }
 }
