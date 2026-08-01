@@ -1005,7 +1005,7 @@ ul{ list-style:none; margin:0; padding:0; }
  
 .requisitos__imagen{
   position: absolute;
-  right: -60px;
+  right: -20px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
@@ -1014,7 +1014,7 @@ ul{ list-style:none; margin:0; padding:0; }
  
 .requisitos__imagen img{
   width: 100%;
-  max-width: 280px;
+  max-width: 240px;
   height: auto;
   display: block;
   filter: drop-shadow(0 12px 22px rgba(0,0,0,.25));
